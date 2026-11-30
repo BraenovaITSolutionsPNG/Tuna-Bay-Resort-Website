@@ -20,7 +20,6 @@ function createTransport() {
     port,
     secure: port === 465,
     auth: user && pass ? { user, pass } : undefined,
-    from,
   })
 }
 
@@ -36,6 +35,7 @@ export async function sendEmail(payload: EmailPayload): Promise<{ ok: boolean; m
       subject: payload.subject,
       html: payload.html,
       text: payload.text,
+      from: process.env.SMTP_FROM || 'hello@tunabayresort.com',
     })
     return { ok: true, mode: 'smtp' }
   }
